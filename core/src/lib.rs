@@ -79,9 +79,9 @@ mod tests {
 
     #[test]
     fn simd_parser_matches_serde_json_for_unicode_and_escapes() {
-        let input = br#"{"message":"line1\nline2","city":"Екатеринбург","emoji":"🚀","items":[1,true,null,2.5]}"#;
-        let expected: Value = serde_json::from_slice(input).unwrap();
-        let actual = parse_json_simd(input).unwrap();
+        let input = r#"{"message":"line1\nline2","city":"Екатеринбург","emoji":"🚀","items":[1,true,null,2.5]}"#;
+        let expected: Value = serde_json::from_slice(input.as_bytes()).unwrap();
+        let actual = parse_json_simd(input.as_bytes()).unwrap();
         assert_eq!(actual, expected);
     }
 
