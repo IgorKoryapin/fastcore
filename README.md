@@ -24,7 +24,7 @@ cargo test --workspace
 cargo bench -p fastcore-benchmarks
 ```
 
-Criterion compares the FastCore wrapper and direct `serde_json` calls for parsing and serialization.
+Criterion compares the FastCore `serde_json` wrapper with direct `serde_json` and `simd-json` parsing. The SIMD experiment measures both immutable-input parsing including the copy and mutable-input parsing with buffer setup excluded. See [SIMD experiment](docs/SIMD_EXPERIMENT.md).
 
 ## Python benchmarks
 
@@ -65,9 +65,11 @@ See [benchmark methodology](docs/BENCHMARK_METHODOLOGY.md). Compare runs only wh
 - [x] Rust Criterion benchmark suite
 - [x] Python stdlib/orjson benchmark baseline
 - [x] Node.js native JSON benchmark baseline
+- [x] SIMD parser experiment (under evaluation)
 - [ ] Binding overhead measurements (PyO3 and NAPI-RS)
 - [ ] Automated environment metadata and peak-RSS collection
 - [ ] CI benchmark artifact publishing
 
 ## License
+
 MIT. See [LICENSE](LICENSE).
